@@ -1,0 +1,47 @@
+/* Print version of the portfolio (pdf.html). One .sheet = one A4 page.
+   Type is large on purpose: the PDF is read on phones, where an A4 page is about 390 px wide. */
+
+@page { size: A4; margin: 0; }
+
+body[data-page="pdf"] { background: #7d7d7d; font-size: 21px; line-height: 1.5; }
+.pdf-help { max-width: 210mm; margin: 16px auto 0; color: #fff; font-size: 16px; }
+.pdf-help a { color: #fff; }
+
+.sheet { width: 210mm; height: 297mm; margin: 16px auto; background: #fff; color: #000; display: flex; flex-direction: column; overflow: hidden; break-after: page; padding: 44px 48px 0; }
+.sheet:last-child { break-after: auto; }
+
+.sheet-title { font: 800 38px/1.18 var(--display); }
+html[lang="ar"] .sheet-title { line-height: 1.34; }
+.sheet-meta { font-weight: 500; font-size: 18px; color: var(--quiet); margin-top: 6px; }
+.sheet-lead { margin-top: 12px; }
+.sheet-facts { margin-top: 8px; font-size: 17px; color: var(--quiet); }
+.sheet-facts b { color: #000; font-weight: 500; }
+.sheet-facts span { display: inline-block; margin-inline-end: 28px; }
+
+.sheet-band { flex: 1; min-height: 0; margin: 22px -48px 0; padding: 24px 40px; background: var(--tile); color: var(--on); display: flex; flex-direction: column; justify-content: center; gap: 18px; }
+.prow { display: flex; justify-content: center; align-items: flex-start; gap: 20px; }
+.prow figure { flex: none; }
+.prow img { width: 100%; }
+.prow .is-phone img { border-radius: 10% / 4.6%; }
+.prow figcaption { font-size: 14px; line-height: 1.3; margin-top: 8px; text-align: center; opacity: 0.85; }
+
+.sheet-foot { flex: none; height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 16px; font-size: 13px; color: var(--quiet); }
+
+/* cover */
+.cover-top { font-weight: 500; font-size: 18px; color: var(--quiet); }
+.cover .names { font-size: 78px; margin-top: 44px; column-gap: 24px; }
+.cover-role { font: 700 27px/1.35 var(--display); margin-top: 34px; }
+.cover-intro { margin-top: 10px; max-width: 620px; }
+.cover-contact { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 24px; margin-top: 22px; font-weight: 500; font-size: 18px; }
+.cover-contact a { text-decoration: none; }
+.cover-mosaic { flex: 1; min-height: 0; margin: 26px -48px 0; display: grid; grid-template-columns: repeat(12, 1fr); grid-template-rows: 1fr 1fr; }
+.cover-mosaic .cell { position: relative; overflow: hidden; }
+.cover-mosaic .tile { display: block; height: 100%; }
+.cover-mosaic .tile-art { height: 100%; }
+.sheet-foot .foot-contact span + span { margin-inline-start: 22px; }
+
+@media print {
+  body[data-page="pdf"] { background: none; }
+  .sheet { margin: 0; }
+  .pdf-help { display: none; }
+}
